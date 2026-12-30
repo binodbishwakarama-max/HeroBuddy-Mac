@@ -1,0 +1,18 @@
+name: New Hero or Feature Request
+description: Suggest a new Marvel character, superpower, or desktop interaction
+labels: ["enhancement"]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Character or Feature Name
+      placeholder: e.g., Wolverine, Loki, or Multi-Monitor Walking
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Signature Power / Behavior Idea
+      placeholder: Describe what happens on double-click, banter lines, or desktop behavior...
+    validations:
+      required: true
