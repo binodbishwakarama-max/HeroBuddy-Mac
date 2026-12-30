@@ -22,7 +22,7 @@
 
   // Persistent State
   const STORAGE_KEY = 'herobuddy_mobile_v1';
-  let state = { heroId: 'thor', sound: true, paws: 0, streak: 0, lastWinDay: '', reminders: [] };
+  let state = { heroId: 'thor', duoOn: false, sound: true, paws: 0, streak: 0, lastWinDay: '', reminders: [] };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (saved) state = Object.assign(state, saved);
@@ -227,6 +227,48 @@
   let focusEnd = 0;
 
   let particles = [], projectiles = [], shockwaves = [], portals = [], guests = [];
+  let duoPartner = null, banterCooldown = 200;
+
+  function autoRivalId(id) {
+    const map = { doom: 'strange', strange: 'doom', iron: 'spidey', spidey: 'iron', thor: 'hulk', hulk: 'thor', cap: 'iron', widow: 'hawkeye', hawkeye: 'widow', scarlet: 'strange', panther: 'cap' };
+    return map[id] || 'spidey';
+  }
+  function getBanterPair(m, p) {
+    const s = [m, p].sort().join('+');
+    if (s === 'doom+strange') return m === 'doom' ? ['DOOM bows to no sorcerer! 👑', 'Careful with that ego, Victor. ✨'] : ['Mind the cloak, Victor. 👁️', 'Bah! Latveria is supreme! 👑'];
+    if (s === 'iron+spidey') return m === 'iron' ? ["Kid, don't touch that button.", 'Whoa Mr. Stark, cool suit! 🕷️'] : ['Hey Mr. Stark!! 🕷️', 'Eyes on the task, Underoos! 🦾'];
+    if (s === 'hulk+thor') return m === 'thor' ? ['Surely I am strongest! ⚡', 'NO! HULK STRONGEST!! 💚'] : ['HULK STRONGEST! 💚', 'Point Break disagrees! ⚡'];
+    if (s === 'cap+iron') return m === 'cap' ? ['I can do this all day. 🛡️', 'Yeah, I know, Cap. 🦾'] : ['Nice shield, Cap. 🦾', 'Focus up, Stark! 🛡️'];
+    return [getHero(m).greet, p === 'doom' ? 'There is only DOOM! 👑' : getHero(p).quote];
+  }
+  async function syncDuo(announce = true) {
+    document.getElementById('btnDuo').classList.toggle('active', !!state.duoOn);
+    if (!state.duoOn) { duoPartner = null; return; }
+    const pid = autoRivalId(state.heroId);
+    const pack = await loadPack(pid);
+    duoPartner = {
+      id: pid, pack, x: heroX > W * 0.5 ? Math.max(16, heroX - SPRITE - 20) : Math.min(W - SPRITE - 16, heroX + SPRITE + 20),
+      y: floorY() - 60, vx: 0, vy: -4, facingRight: heroX > W * 0.5, walking: false, ticks: 90,
+      speech: announce ? getHero(pid).greet : '', speechLife: announce ? 2.2 : 0
+    };
+    if (announce) {
+      sfxArrival(pid);
+      setTimeout(triggerDuoBanter, 1200);
+    }
+  }
+  function triggerDuoBanter() {
+    if (!duoPartner) return;
+    const [l1, l2] = getBanterPair(state.heroId, duoPartner.id);
+    facingRight = duoPartner.x >= heroX;
+    duoPartner.facingRight = heroX >= duoPartner.x;
+    showSpeech(l1, 2.4);
+    banterCooldown = 620;
+    setTimeout(() => {
+      if (!duoPartner) return;
+      duoPartner.speech = l2; duoPartner.speechLife = 2.6; duoPartner.vy = -5;
+      playTone(540, 820, 0.06, 0.12);
+    }, 1500);
+  }
 
   function showSpeech(txt, sec = 2.2) { speech = txt; speechLife = sec; }
 
@@ -355,6 +397,27 @@
       return --g.life > 0;
     });
 
+    if (duoPartner) {
+      if (duoPartner.speechLife > 0) { duoPartner.speechLife -= 1 / 60; if (duoPartner.speechLife <= 0) duoPartner.speech = ''; }
+      duoPartner.vy += 0.44; duoPartner.y += duoPartner.vy;
+      if (duoPartner.y >= fy) { duoPartner.y = fy; duoPartner.vy = 0; }
+      if (duoPartner.walking) {
+        duoPartner.x += duoPartner.vx;
+        if (duoPartner.x < 12) { duoPartner.x = 12; duoPartner.vx = Math.abs(duoPartner.vx); duoPartner.facingRight = true; }
+        if (duoPartner.x > W - SPRITE - 12) { duoPartner.x = W - SPRITE - 12; duoPartner.vx = -Math.abs(duoPartner.vx); duoPartner.facingRight = false; }
+      }
+      if (--duoPartner.ticks <= 0) {
+        duoPartner.walking = !duoPartner.walking;
+        if (duoPartner.walking) {
+          const goR = Math.abs(heroX - duoPartner.x) > 140 ? heroX > duoPartner.x : Math.random() < 0.5;
+          duoPartner.facingRight = goR; duoPartner.vx = goR ? 1.6 : -1.6;
+        }
+        duoPartner.ticks = 110 + Math.floor(Math.random() * 80);
+      }
+      if (banterCooldown > 0) banterCooldown--;
+      else if (Math.abs(duoPartner.x - heroX) < 190 && !speech && !duoPartner.speech) triggerDuoBanter();
+    }
+
     if (mode === 'idle') {
       if (heroY < fy) { vy += 0.5; heroY = Math.min(fy, heroY + vy); if (heroY >= fy) vy = 0; }
       if (--modeTicks <= 0) {
@@ -482,6 +545,12 @@
       ctx.fillStyle = 'rgba(52,211,153,0.15)';
       ctx.beginPath(); ctx.arc(heroX + SPRITE / 2, heroY + SPRITE / 2, r, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.stroke();
+    }
+    // Duo partner
+    if (duoPartner && duoPartner.pack) {
+      const di = duoPartner.walking ? duoPartner.pack.walk[frame % duoPartner.pack.walk.length] : duoPartner.pack.idle;
+      drawSprite(di, duoPartner.x, duoPartner.y, duoPartner.facingRight, 1, 1, 1);
+      if (duoPartner.speech) drawBubble(duoPartner.speech, duoPartner.x, duoPartner.y);
     }
     // Guest squad
     for (const g of guests) {
@@ -618,6 +687,11 @@
   document.getElementById('openDrawerBtn').onclick = () => { refreshUI(); drawer.classList.add('open'); };
   document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.remove('open');
   document.getElementById('btnPower').onclick = () => { ensureAudio(); unleashPower(); };
+  document.getElementById('btnDuo').onclick = () => {
+    ensureAudio();
+    state.duoOn = !state.duoOn; saveState();
+    syncDuo(true);
+  };
   document.getElementById('btnAssemble').onclick = () => { ensureAudio(); triggerAssemble(); };
   document.getElementById('btnPat').onclick = (e) => {
     patMode = !patMode;
@@ -671,6 +745,7 @@
   async function selectHero(id, announce = true) {
     state.heroId = id; saveState();
     activePack = await loadPack(id);
+    if (state.duoOn) syncDuo(false);
     if (announce) {
       scaleX = 1.24; scaleY = 0.78;
       showSpeech(getHero(id).greet, 2.2);
