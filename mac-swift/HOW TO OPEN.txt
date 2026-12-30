@@ -1,0 +1,34 @@
+HOW TO OPEN HeroBuddy ON YOUR MAC
+=================================
+
+1. First time only (if macOS warns the app isn't verified):
+   - Unzip HeroBuddy-Mac.zip and double-click HeroBuddy.app once.
+   - Open System Settings -> Privacy & Security.
+   - Scroll down and click "Open Anyway" next to HeroBuddy.
+   (Tip: Drag HeroBuddy.app into your Applications folder to keep it tidy!)
+
+2. Full 12-Character Roster (Avengers + Doctor Doom):
+   - Click the hero icon (⚡ / 👑 / 🛡️ / etc.) in your top macOS Menu Bar to switch between:
+     Thor, Iron Man (Tony), Spider-Man, Captain America, The Hulk, Black Widow,
+     Hawkeye, Black Panther, Scarlet Witch, Doctor Strange, Doctor Doom, and Custom!
+
+3. Cool Interactions to Try:
+   - Double-click your buddy: Unleash their signature visual superpower!
+     (Cap throws a bouncing Vibranium Shield, Doctor Strange opens Sling Ring Portals,
+      Hulk unleashes a Gamma Shockwave, Doom floats in an emerald forcefield,
+      Scarlet Witch orbits Chaos Hex orbs, Spidey swings/hangs upside-down, and more!)
+   - Window-Top Perching: Drag & drop your buddy over any open Mac window — they land
+     right on top of the title bar, patrol along it, and ride along when you move it!
+     (Or click "Hop to Window" in the Menu Bar popover.)
+   - Avengers Assemble!: Click "Avengers Assemble!" (or Option + Double-Click buddy)
+     to summon a mini squad team-up on your desktop!
+   - Cursor Chase: Toggle "Chase Cursor" (or Option + Click buddy) to play tag!
+   - 5-Stage Patting: Hold RIGHT-CLICK on your buddy and RUB to fill the 5-heart meter!
+   - Plain-Word Reminders: Type "drink water in 20 min" or "call mom at 5pm" —
+     your buddy delivers it on a hover sled! Click buddy to mark Done (+1 🐾).
+   - Quiet Focus Mode: 15 / 25 / 45 min focus timer (+2 🐾 on completion) +
+     auto-hides during full-screen videos & games.
+
+4. Swap in your own real pet (optional):
+   - Right-click HeroBuddy.app -> Show Package Contents -> Contents/Resources/pixel/
+   - Replace the sprites + photo.jpg with your own pet's pixel art and pick "Custom"!

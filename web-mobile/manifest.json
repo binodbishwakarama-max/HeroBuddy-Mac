@@ -1,0 +1,18 @@
+{
+  "name": "HeroBuddy — Avengers + Doctor Doom",
+  "short_name": "HeroBuddy",
+  "description": "Interactive 16-bit Avengers + Doctor Doom pixel buddy with superpowers, reminders & patting.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1022",
+  "theme_color": "#0b1022",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "pixel_thor/photo.jpg",
+      "sizes": "600x600",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

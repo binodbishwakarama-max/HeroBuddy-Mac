@@ -1,0 +1,22 @@
+HOW TO RUN HeroBuddy ON WINDOWS 10 / 11
+=======================================
+
+1. Unzip HeroBuddy-Windows.zip anywhere (keep HeroBuddy.exe next to the pixel_* folders!).
+2. Double-click "HeroBuddy.exe"!
+   - First time only: if Windows SmartScreen asks, click "More info" -> "Run anyway".
+   - No installs, no scripts, no setup needed!
+
+3. How to Use HeroBuddy on Windows:
+   - Your pixel buddy sits on your taskbar / desktop (100% click-through everywhere else!).
+   - Click the HeroBuddy icon in your Windows System Tray (bottom-right near the clock)
+     to open the Control Panel:
+       * Switch between all 12 characters: Thor, Iron Man, Spider-Man, Captain America,
+         The Hulk, Black Widow, Hawkeye, Black Panther, Scarlet Witch,
+         Doctor Strange, Doctor Doom, and Custom (pixel/ folder)!
+       * Enable "Duo / Rival Banter!" to keep 2 heroes on screen trading quips!
+       * Add plain-word reminders ("drink water in 20 min", "call mom at 5pm").
+       * Toggle Window-Top Perching (sits & walks on top of your open Windows apps!).
+       * Toggle Cursor Chase or trigger "Avengers Assemble!" squad team-up!
+   - Left-click & drag your buddy anywhere — drop them over open windows to perch!
+   - Double-click your buddy to unleash their signature visual superpower!
+   - Hold RIGHT-CLICK and rub your buddy to pet through all 5 heart stages!
