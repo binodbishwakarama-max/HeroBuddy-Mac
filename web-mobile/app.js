@@ -702,6 +702,21 @@
     state.sound = !state.sound; saveState();
     e.currentTarget.textContent = state.sound ? '🔊' : '🔇';
   };
+  document.getElementById('btnShare').onclick = async () => {
+    const shareData = {
+      title: '⚡ HeroBuddy — Avengers + Doctor Doom',
+      text: 'Interactive 16-bit Avengers + Doctor Doom buddy for Mac, Windows & Phones!',
+      url: 'https://github.com/binodbishwakarama-max/HeroBuddy-Mac',
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareData.url);
+        showSpeech('Link copied! 📋', 1.8);
+      }
+    } catch {}
+  };
   document.getElementById('addRemBtn').onclick = () => {
     const inp = document.getElementById('remInput');
     if (!inp.value.trim()) return;
